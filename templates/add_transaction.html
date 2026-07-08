@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Transaction</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a> |
+        <a href="transaction_history.html">History</a> |
+        <a href="index.html">Logout</a>
+    </nav>
+    <br><br>
+    <h1>Add Transaction</h1>
+
+    <form>
+
+        <label>Amount</label>
+        <br>
+        <input type="number" placeholder="Enter Amount" min="1">
+
+        <br><br>
+
+        <label>Category</label>
+        <br>
+        <input type="text" placeholder="Food, Shopping, Travel">
+
+        <br><br>
+
+        <button>Add</button>
+
+    </form>
+</body>
+
+</html>
