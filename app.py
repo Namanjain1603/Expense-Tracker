@@ -110,7 +110,7 @@ def add_transaction_form():
 def history():
     conn.reconnect()
     uid = session['uid']
-    cursor.execute(""" select amount,category,date from history where uid=%s order by hid desc""", (uid,))
+    cursor.execute(""" select date,amount,category from history where uid=%s order by hid desc""", (uid,))
     transactions = cursor.fetchall()
     return render_template("history.html",transactions=transactions)
 
