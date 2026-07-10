@@ -28,6 +28,7 @@ def register_page():
 # Register Form
 @app.route('/register_form',methods=['post'])
 def register_form():
+    conn.reconnect()
     name = request.form['name']
     email = request.form['email']
     password = request.form['password']
@@ -51,19 +52,15 @@ def login_page():
 # Login Form
 @app.route('/login_form',methods=['post'])
 def login_form():
+    conn.reconnect()
     email= request.form['email']
     password = request.form['password']
-    cursor.execute("""select * from user_detail where email=%s and password=%s""",(email,password))
+    cursor.execute("""select uid,name from user_detail where email=%s and password=%s""",(email,password))
     result = cursor.fetchone()
     if result:
         session['email']=email
-        cursor.execute("""select uid,name from user_detail where email=%s""",(email,))
-        result=cursor.fetchone()
         session['uid']=result[0]
         session['name']=result[1]
-        cursor.execute("""select total from total_expense where uid=%s""",(session['uid'],))
-        result=cursor.fetchone()
-        session['total']=result[0]
         return redirect(url_for('dashboard'))
     flash("Invalid E-Mail or Password")
     return redirect(url_for('login_page'))
@@ -81,7 +78,11 @@ def login_required(f):
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html',name = session['name'],total=session['total'])
+    conn.reconnect()
+    cursor.execute("""select total from total_expense where uid = %s""",(session['uid'],))
+    result = cursor.fetchone()
+    total = result[0]
+    return render_template('dashboard.html',name = session['name'],total=total)
 
 # Add transaction page
 @app.route('/add_transaction_page')
@@ -93,15 +94,13 @@ def add_transaction_page():
 @app.route('/add_transaction_form',methods=['post'])
 @login_required
 def add_transaction_form():
+    conn.reconnect()
     amount = request.form['amount']
     category = request.form['category']
     uid = session['uid']
     cursor.execute("""insert into history(uid,amount,category) values(%s,%s,%s)""",(uid,amount,category))
     cursor.execute("""update total_expense set total = total + %s where uid = %s""",(amount,uid))
     conn.commit()
-    cursor.execute("""select total from total_expense where uid=%s""",(uid,))
-    result=cursor.fetchone()
-    session['total']=result[0]
     flash("Transaction successfully added!!!")
     return redirect(url_for('add_transaction_page')) 
 
@@ -109,6 +108,7 @@ def add_transaction_form():
 @app.route('/history')
 @login_required
 def history():
+    conn.reconnect()
     uid = session['uid']
     cursor.execute(""" select amount,category,date from history where uid=%s order by hid desc""", (uid,))
     transactions = cursor.fetchall()
