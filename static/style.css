@@ -68,3 +68,13 @@ nav a {
 nav a:hover {
     color: yellow;
 }
+
+.container{
+    width: 80%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 15px;
+    border-bottom: 1px solid #ccc;
+    align-items: center;
+}

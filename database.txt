@@ -1,0 +1,9 @@
+create database expense_tracker;
+
+use expense_tracker;
+
+create table user_detail(uid int primary key auto_increment, name varchar(50) not null, email varchar(100) unique not null, password varchar(50) not null);
+
+create table total_expense(uid int primary key,total int,foreign key(uid) references user_detail(uid));
+
+create table history(hid int primary key auto_increment, uid int not null,amount int not null, category varchar(50) not null, date datetime default current_timestamp, foreign key(uid) references user_detail(uid));

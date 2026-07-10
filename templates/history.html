@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Expense Tracker - Transaction History</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <a href="/dashboard">Dashboard</a> |
+      <a href="/add_transaction_page">Add Transaction</a> |
+      <a href="index.html">Logout</a>
+    </nav>
+    <br /><br />
+    <h1>Transaction History</h1>
+    <div class="container">
+      <div><h2>Date & Time</h2></div>
+      <div><h2>Place of spend</h2></div>
+      <div><h2>Amount</h2></div>
+    </div>
+    {% for transaction in transactions %}
+    <div class="container">
+      <div>{{transaction[0]}}</div>
+      <div>{{transaction[1]}}</div>
+      <div>{{transaction[2]}}</div>
+    </div>
+    {% endfor %}
+  </body>
+</html>

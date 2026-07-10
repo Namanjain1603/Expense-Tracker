@@ -1,40 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+    <title>Expense Tracker - Add Transaction</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
 
-<head>
-    <title>Add Transaction</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
-<body>
-
+  <body>
     <nav>
-        <a href="dashboard.html">Dashboard</a> |
-        <a href="transaction_history.html">History</a> |
-        <a href="index.html">Logout</a>
+      <a href="/dashboard">Dashboard</a> |
+      <a href="/history">History</a> |
+      <a href="/logout">Logout</a>
     </nav>
-    <br><br>
+    <br /><br />
     <h1>Add Transaction</h1>
 
-    <form>
+    <form action="/add_transaction_form" method="post">
+      <label>Amount</label>
+      <br />
+      <input type="number" name="amount" placeholder="Enter Amount" min="1" />
 
-        <label>Amount</label>
-        <br>
-        <input type="number" placeholder="Enter Amount" min="1">
+      <br /><br />
 
-        <br><br>
+      <label>Place of spend</label>
+      <br />
+      <input type="text" name="category" placeholder="Food, Fashion, Travel" />
 
-        <label>Category</label>
-        <br>
-        <input type="text" placeholder="Food, Shopping, Travel">
+      <br /><br />
 
-        <br><br>
-
-        <button>Add</button>
-
+      <button>Add</button>
     </form>
-</body>
 
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <script>
+      alert("{{ messages[0] }}");
+    </script>
+    {% endif %} {% endwith %}
+  </body>
 </html>

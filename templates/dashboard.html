@@ -1,29 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+    <title>Expense Tracker - Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
 
-<head>
-    <title>Dashboard</title>
-    <!-- <link rel="stylesheet" href="/css/style.css"> -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
+  <body>
     <nav>
-        <a href="add_transaction.html">Add Transaction</a> |
-        <a href="transaction_history.html">History</a> |
-        <a href="index.html">Logout</a>
+      <a href="/add_transaction_page">Add Transaction</a> |
+      <a href="/history">History</a> |
+      <a href="/logout">Logout</a>
     </nav>
 
-    <br><br>
+    <br /><br />
 
     <h1>Expense Tracker</h1>
     <h1>Dashboard</h1>
-    <h2>Name</h2>
-    <br>
-    <h2>Email</h2>
-    <br>
-    <h2>Total Expense : ₹3000</h2>
-
-</body>
-
+    <h2>Welcome</h2>
+    <br />
+    <h2>{{ name }}</h2>
+    <br />
+    <h2>Total Expense : ₹{{ total }}</h2>
+  </body>
 </html>
